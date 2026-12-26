@@ -1,0 +1,78 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "assize-web",
+  "main": "./src/server.ts",
+  "compatibility_date": "2026-08-04",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true,
+    },
+  },
+  "routes": [
+    {
+      "pattern": "assize.judexlabs.com",
+      "custom_domain": true,
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "assize-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "./src/db/migrations",
+    },
+  ],
+  "r2_buckets": [
+    {
+      "binding": "ASSIZE_BUNDLES_BUCKET",
+      "bucket_name": "assize-bundles",
+    },
+  ],
+  "workflows": [
+    {
+      "name": "assize-eval",
+      "binding": "EVAL_WORKFLOW",
+      "class_name": "AssizeEvalWorkflow",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "EPHEMERAL_KEY_VAULT",
+        "class_name": "EphemeralKeyVault",
+      },
+      {
+        "name": "SANDBOX",
+        "class_name": "Sandbox",
+      },
+    ],
+  },
+  "containers": [
+    {
+      "class_name": "Sandbox",
+      "image": "../../Dockerfile.sandbox",
+    },
+  ],
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["EphemeralKeyVault", "Sandbox"],
+    },
+  ],
+  "triggers": {
+    "crons": ["23 3 * * *"],
+  },
+  "vars": {
+    "OIDC_ISSUER_URL": "https://auth.example.com",
+    "BILLING_API_URL": "https://billing.example.com",
+    "ENABLE_CLOUD_RUNS": "true",
+    "ENABLE_SANDBOX_RUNS": "true",
+    "MAX_DAILY_SANDBOX_MINUTES": "240",
+    "MAX_DAILY_AI_BUDGET_USD": "50",
+    "ENABLE_SIGNUPS": "true",
+    "MAINTENANCE_READ_ONLY": "false",
+  },
+}
