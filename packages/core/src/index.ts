@@ -31,3 +31,29 @@ export type { KappaResult } from './grading/tier3-calibration.ts';
 
 export { collapseTrialVerdict } from './grading/aggregate.ts';
 export type { CollapseTrialInput } from './grading/aggregate.ts';
+
+export { computePassMetrics, computeRoiMetrics, computeToolAttribution } from './stats/metrics.ts';
+export type { PassMetrics, RoiMetrics, ToolAttributionSummary } from './stats/metrics.ts';
+
+export { exactMcNemarTest, taskClusteredBootstrapCI } from './stats/significance.ts';
+export type { BootstrapCIResult, McNemarResult } from './stats/significance.ts';
+
+export { compareArms } from './stats/compare.ts';
+export type { ArmComparisonResult, CompareArmsInput } from './stats/compare.ts';
+
+export {
+  buildWellKnownKeysDocument,
+  generateEd25519KeyPair,
+  resolveVerificationTier,
+  signAttestation,
+  verifyAttestation,
+} from './attestation/ed25519.ts';
+export type { WellKnownKeysDocument } from './attestation/ed25519.ts';
+
+export { createReportSnapshot } from './attestation/report-snapshot.ts';
+export type { CreateReportSnapshotInput } from './attestation/report-snapshot.ts';
+
+export { formatCompact, formatJson, formatMarkdown, formatSarif } from './formatters/reports.ts';
+export type { ReportFormatInput } from './formatters/reports.ts';
+
+export { renderBadgeSvg } from './formatters/badge-svg.ts';
