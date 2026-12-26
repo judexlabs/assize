@@ -6,6 +6,7 @@ apps/*/dist/
 .wrangler/
 .worktrees/
 **/routeTree.gen.ts
+.superpowers/
 docs/superpowers/
 .env
 .env.*

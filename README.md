@@ -69,3 +69,17 @@ node packages/cli/dist/cli.js verify /tmp/assize-smoke
 | Code, schemas, CLI, MCP servers, web app, plugins, SDK | `Apache-2.0` ([LICENSE](LICENSE))              |
 | Benchmark suites under `suites/` & documentation       | `CC-BY-4.0` ([LICENSE-SUITES](LICENSE-SUITES)) |
 | Trademarks & Judex Labs brand marks                    | All Rights Reserved ([NOTICE](NOTICE))         |
+
+---
+
+<p align="center">
+  <strong>Judex Labs Ecosystem:</strong>
+  <a href="https://judexlabs.com">judexlabs.com</a> &#183;
+  <a href="https://github.com/judexlabs/docket">docket</a> &#183;
+  <a href="https://github.com/judexlabs/remand">remand</a> &#183;
+  <a href="https://github.com/judexlabs/inquest">inquest</a> &#183;
+  <a href="https://github.com/judexlabs/assize">assize</a> &#183;
+  <a href="https://github.com/judexlabs/miter">miter</a> &#183;
+  <a href="https://github.com/judexlabs/rubric">rubric</a> &#183;
+  <a href="https://github.com/judexlabs/website">website</a>
+</p>
