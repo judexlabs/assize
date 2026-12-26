@@ -1,0 +1,17 @@
+node_modules/
+dist/
+packages/*/dist/
+apps/*/dist/
+.tanstack/
+.wrangler/
+.worktrees/
+docs/superpowers/
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+coverage/
+*.log
+.DS_Store

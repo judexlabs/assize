@@ -1,0 +1,10 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Benchmark suites under suites/ and specification documentation are licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Source code, schemas, graders, CLI, MCP server, SDK, and web application remain
+licensed under the Apache License, Version 2.0 (see LICENSE).
+Trademarks and brand assets remain reserved (see NOTICE).
