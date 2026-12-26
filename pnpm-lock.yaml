@@ -207,6 +207,18 @@ importers:
         specifier: ^4.6.6
         version: 4.6.7
 
+  packages/sdk:
+    dependencies:
+      '@judexlabs/assize-protocol':
+        specifier: workspace:*
+        version: link:../protocol
+      yaml:
+        specifier: ^2.8.0
+        version: 2.9.1
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
+
 packages:
 
   '@babel/code-frame@7.29.20':

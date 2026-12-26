@@ -69,3 +69,13 @@ export {
 } from './manifest.ts';
 
 export { assertSafeExternalUrl, scanSecretPatterns, wrapSpotlighting } from './safety.ts';
+
+export {
+  detectCustomEndpoints,
+  parseFrontmatterMarkdown,
+  resolveExecutionTier,
+} from './frontmatter.ts';
+export type { FrontmatterParseResult } from './frontmatter.ts';
+
+export { DEFAULT_MAX_SUITE_BYTES, loadSuiteFromFiles } from './loader.ts';
+export type { LoadedSuiteResult, SuiteLoadDiagnostic } from './loader.ts';

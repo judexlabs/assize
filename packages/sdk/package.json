@@ -1,0 +1,54 @@
+{
+  "name": "@judexlabs/assize-sdk",
+  "version": "0.1.0",
+  "description": "Thin compile-time TypeScript builder SDK emitting canonical YAML/Markdown suites for Assize.",
+  "keywords": [
+    "ablation",
+    "ai-agents",
+    "assize",
+    "evaluation",
+    "sdk"
+  ],
+  "homepage": "https://assize.judexlabs.com",
+  "bugs": {
+    "url": "https://github.com/judexlabs/assize/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/judexlabs/assize.git",
+    "directory": "packages/sdk"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@judexlabs/assize-protocol": "workspace:*",
+    "yaml": "^2.8.0",
+    "zod": "^4.6.6"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
