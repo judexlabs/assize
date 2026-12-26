@@ -1,0 +1,54 @@
+schemaVersion: '1.0'
+name: cli-vs-mcp-tool-ablation
+description: Five-arm controlled ablation comparing baseline, CLI, stdio MCP, CLI+Skill, and MCP+Skill against a local deterministic mock server.
+mode: verified
+executionTier: auto
+primaryObjective: gate_pass_rate
+trials: 3
+drivers:
+  - id: gpt-4-1-mini
+    type: builtin-loop
+    provider: openai
+    model: gpt-4.1-mini
+    modelFamily: openai
+arms:
+  - id: baseline
+    type: baseline
+    label: Raw driver (no tool)
+  - id: cli
+    type: cli
+    label: Local CLI wrapper
+    cliBin: mock-docket
+  - id: mcp
+    type: mcp
+    label: Local stdio MCP mock
+    mcp:
+      transport: stdio
+      command:
+        - node
+        - mock-docket-server.mjs
+        - --mcp
+  - id: cli-skill
+    type: cli
+    label: CLI + workflow skill
+    cliBin: mock-docket
+    overlays:
+      - skillPath: skill/SKILL.md
+  - id: mcp-skill
+    type: mcp
+    label: MCP + workflow skill
+    mcp:
+      transport: stdio
+      command:
+        - node
+        - mock-docket-server.mjs
+        - --mcp
+    overlays:
+      - skillPath: skill/SKILL.md
+budgets:
+  maxBudgetUsd: 8.0
+  maxTotalTokens: 800000
+  maxSandboxMinutes: 20
+  maxTurnsPerTrial: 12
+tasksDir: tasks
+rubricsDir: rubrics

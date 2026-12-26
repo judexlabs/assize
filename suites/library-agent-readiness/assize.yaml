@@ -1,0 +1,38 @@
+schemaVersion: '1.0'
+name: library-agent-readiness
+description: Measures whether llms.txt documentation or a workflow skill improves agent accuracy on zod@4.6.6 contract tasks.
+mode: verified
+executionTier: auto
+primaryObjective: gate_pass_rate
+trials: 3
+drivers:
+  - id: gpt-4-1-mini
+    type: builtin-loop
+    provider: openai
+    model: gpt-4.1-mini
+    modelFamily: openai
+arms:
+  - id: baseline
+    type: baseline
+    label: Raw driver (no docs or skill)
+  - id: docs-llms
+    type: library
+    label: zod@4.6.6 + llms.txt
+    libraryPackages:
+      - zod@4.6.6
+    docsPath: docs/llms.txt
+  - id: craft-skill
+    type: library
+    label: zod@4.6.6 + craft skill
+    libraryPackages:
+      - zod@4.6.6
+    skillPath: skill/SKILL.md
+readOnlyPaths:
+  - tests/contract.test.ts
+budgets:
+  maxBudgetUsd: 6.0
+  maxTotalTokens: 600000
+  maxSandboxMinutes: 20
+  maxTurnsPerTrial: 12
+tasksDir: tasks
+rubricsDir: rubrics

@@ -1,0 +1,5 @@
+Pinned Source 02: Cache Key Normalization Note
+Date: 2026-09-02
+Observation: Query parameter reordering split edge cache hit ratios from 91% down to 54% on catalog endpoints.
+Mitigation: Canonicalizing query keys alphabetically before cache lookup restored hit ratio to 89%.
+Result: Median TTFB fell from 210ms to 38ms.

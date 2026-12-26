@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [release]
+  pull_request:
+    branches: [release]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm check
+      - run: node tools/verify-hygiene.mjs
+      - run: node packages/cli/dist/cli.js validate --strict suites/writing-anti-slop-skill
+      - run: node packages/cli/dist/cli.js validate --strict suites/cli-vs-mcp-tool-ablation
+      - run: node packages/cli/dist/cli.js validate --strict suites/library-agent-readiness

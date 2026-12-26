@@ -1,0 +1,5 @@
+Pinned Source 01: Retry Storm Incident Brief
+Date: 2026-08-14
+Observation: A synchronous retry loop without jitter increased origin requests by 4.2x during a 9-minute DNS stall.
+Mitigation: Bounded exponential backoff with full jitter reduced peak concurrency to 1.15x baseline.
+Result: Zero dropped health checks after rollout.

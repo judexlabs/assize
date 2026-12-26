@@ -1,0 +1,29 @@
+{
+  "name": "assize",
+  "version": "0.1.0",
+  "description": "Validate Assize Repo-as-Code eval suites, run controlled (Driver × SUT) ablations across Agents, Skills, MCP servers, CLIs, and libraries, and verify immutable SHA-256 trace bundles.",
+  "author": {
+    "name": "Judex Labs",
+    "url": "https://github.com/judexlabs/assize"
+  },
+  "homepage": "https://github.com/judexlabs/assize",
+  "repository": "https://github.com/judexlabs/assize",
+  "license": "Apache-2.0",
+  "keywords": ["assize", "evals", "ablation", "agents", "skills", "mcp", "benchmarks"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Assize",
+    "shortDescription": "Controlled ablation evals for AI agents and tools",
+    "longDescription": "Connect coding agents to Assize over stdio MCP to scaffold and validate Repo-as-Code suites, compare (Driver × SUT) arms, verify trace bundle manifests, and inspect Three-Tier grading verdicts.",
+    "developerName": "Judex Labs",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "Validate our eval suite under evals/ and check its resolved execution tier",
+      "Run a dry-run comparison between baseline and skill arms in this repository",
+      "Verify the SHA-256 manifest of the latest Assize trace bundle"
+    ],
+    "websiteURL": "https://github.com/judexlabs/assize"
+  }
+}

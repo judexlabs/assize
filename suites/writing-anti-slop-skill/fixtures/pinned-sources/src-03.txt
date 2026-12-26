@@ -1,0 +1,5 @@
+Pinned Source 03: Eval Sampling Study
+Date: 2026-10-19
+Observation: Evaluating single-trial runs (k=1) concealed flaky tool invocations that succeeded 1 of 3 attempts.
+Mitigation: Reporting both Pass@1 and Pass^3 across n=12 tasks separated reliable tools from stochastic luck.
+Result: Three candidate skills were downgraded from apparent wins to INCONCLUSIVE.

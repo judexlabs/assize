@@ -1,0 +1,5 @@
+Pinned Source 04: Schema Validation Benchmark
+Date: 2026-11-05
+Observation: Free-form JSON prompts produced malformed parameter types in 18% of tool calls.
+Mitigation: Strict runtime schema validation rejected invalid arguments before side effects occurred.
+Result: Unrecoverable write errors dropped from 14 per 100 runs to 0.

@@ -1,0 +1,13 @@
+{
+  "name": "assize",
+  "description": "Validate Assize Repo-as-Code eval suites, run controlled (Driver × SUT) ablations across Agents, Skills, MCP servers, CLIs, and libraries, and verify immutable SHA-256 trace bundles.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Judex Labs",
+    "url": "https://github.com/judexlabs/assize"
+  },
+  "homepage": "https://github.com/judexlabs/assize",
+  "repository": "https://github.com/judexlabs/assize",
+  "license": "Apache-2.0",
+  "keywords": ["assize", "evals", "ablation", "agents", "skills", "mcp", "benchmarks"]
+}

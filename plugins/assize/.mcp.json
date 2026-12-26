@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "assize": {
+      "command": "npx",
+      "args": ["-y", "@judexlabs/assize", "mcp"],
+      "env": {
+        "ASSIZE_API_URL": "https://assize.judexlabs.com"
+      }
+    }
+  }
+}

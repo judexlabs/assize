@@ -1,0 +1,8 @@
+# Zod v4 Quick Reference (llms.txt)
+
+- Import `{ z }` from `'zod'`.
+- Define objects with `z.object({ field: z.string() })`.
+- Parse safely with `schema.safeParse(input)` returning `{ success, data | error }`.
+- Validate emails using `z.email()` and URLs using `z.url()`.
+- Compose unions with `z.discriminatedUnion('kind', [...])`.
+- Infer TypeScript types with `type T = z.infer<typeof schema>`.

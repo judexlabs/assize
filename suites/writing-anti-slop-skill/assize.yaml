@@ -1,0 +1,42 @@
+schemaVersion: '1.0'
+name: writing-anti-slop-skill
+description: Controlled ablation testing whether an anti-slop writing skill improves grounded technical prose across two model families.
+mode: verified
+executionTier: auto
+primaryObjective: pairwise_net_win_rate
+trials: 3
+drivers:
+  - id: gpt-4-1-mini
+    type: builtin-loop
+    provider: openai
+    model: gpt-4.1-mini
+    modelFamily: openai
+  - id: claude-sonnet-4-6
+    type: builtin-loop
+    provider: anthropic
+    model: claude-sonnet-4-6
+    modelFamily: anthropic
+arms:
+  - id: baseline
+    type: baseline
+    label: Raw driver (no skill)
+  - id: anti-slop-skill
+    type: skill
+    label: Anti-slop technical writing skill
+    skillPath: skill/SKILL.md
+judges:
+  - id: judge-claude
+    provider: anthropic
+    model: claude-sonnet-4-6
+    modelFamily: anthropic
+  - id: judge-gemini
+    provider: google
+    model: gemini-2.5-pro
+    modelFamily: google
+budgets:
+  maxBudgetUsd: 5.0
+  maxTotalTokens: 600000
+  maxSandboxMinutes: 10
+  maxTurnsPerTrial: 6
+tasksDir: tasks
+rubricsDir: rubrics
