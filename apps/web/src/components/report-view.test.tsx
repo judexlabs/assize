@@ -94,6 +94,8 @@ describe('Assize web UI components', () => {
     expect(reportHtml).toContain('contextTokenTax');
     expect(reportHtml).toContain('paramHallucinationRate');
     expect(launcherHtml).toContain('CLOUD_EXECUTED_CUSTOM_ENDPOINT');
+    expect(launcherHtml).toContain('Quick Writing Smoke');
+    expect(launcherHtml).toContain('Provider API Key');
     expect(catalogHtml).toContain('CLOUD-ATTESTED');
     expect(reportHtml).not.toContain('<select');
     expect(launcherHtml).not.toContain('<select');

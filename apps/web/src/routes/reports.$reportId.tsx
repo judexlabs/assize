@@ -1,35 +1,41 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { ReportView } from '@/components/report-view.tsx';
+import { loadReportById } from '@/server/web-loaders.ts';
 
 function ReportPage() {
-  const { reportId } = Route.useParams();
-  return (
-    <ReportView
-      reportId={reportId}
-      suiteName="Snapshot pending load"
-      verificationTier="DEV_UNVERIFIED"
-      manifestSha256="0000000000000000000000000000000000000000000000000000000000000000"
-      suiteHash="0000000000000000000000000000000000000000000000000000000000000000"
-      matrix={[]}
-      attribution={{
-        invokedPass: 0,
-        invokedFail: 0,
-        skippedPass: 0,
-        skippedFail: 0,
-        contextTokenTax: 0,
-        paramHallucinationRate: 0,
-      }}
-      baselineCostUsd={0}
-      treatmentCostUsd={0}
-      deltaQuality={0}
-      negativeRoiArm={false}
-      blindQuotes={[]}
-      inconclusiveCount={0}
-      cohenKappa={null}
-    />
-  );
+  const data = Route.useLoaderData();
+  if (data.status === 'not_found') {
+    return (
+      <div className="max-w-xl rounded-lg border border-border bg-surface p-6 text-sm text-ink-muted">
+        <h1 className="text-base font-semibold text-ink">Report not found</h1>
+        <p className="mt-2">
+          No immutable report snapshot matches this ID. Return to the{' '}
+          <a href="/catalog" className="text-ink underline underline-offset-4">
+            verified catalog
+          </a>
+          .
+        </p>
+      </div>
+    );
+  }
+  if (data.status === 'forbidden') {
+    return (
+      <div className="max-w-xl rounded-lg border border-border bg-surface p-6 text-sm text-ink-muted">
+        <h1 className="text-base font-semibold text-ink">Private report</h1>
+        <p className="mt-2">
+          This snapshot is private.{' '}
+          <a href="/api/auth/login" className="text-ink underline underline-offset-4">
+            Sign in as the owner
+          </a>{' '}
+          to view it.
+        </p>
+      </div>
+    );
+  }
+  return <ReportView {...data.report} />;
 }
 
 export const Route = createFileRoute('/reports/$reportId')({
+  loader: ({ params }) => loadReportById({ data: { reportId: params.reportId } }),
   component: ReportPage,
 });

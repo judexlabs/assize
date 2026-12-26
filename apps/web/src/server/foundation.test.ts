@@ -70,13 +70,20 @@ describe('apps/web foundation adapters and EphemeralKeyVault', () => {
         fetchImpl: (_url, init) => {
           capturedBody = typeof init?.body === 'string' ? init.body : '';
           return Promise.resolve(
-            new Response(JSON.stringify({ remainingCredits: 95 }), { status: 200 }),
+            new Response(JSON.stringify({ ok: true, totalBalance: 95 }), { status: 200 }),
           );
         },
       },
     );
     expect(okRes).toEqual({ ok: true, creditsCharged: 5, remainingCredits: 95 });
-    expect(JSON.parse(capturedBody).idempotencyKey).toBe('assize:r1:t1');
+    const parsedDeduct = JSON.parse(capturedBody) as {
+      idempotencyKey: string;
+      productSlug: string;
+      refId: string;
+    };
+    expect(parsedDeduct.idempotencyKey).toBe('assize:r1:t1');
+    expect(parsedDeduct.productSlug).toBe('assize');
+    expect(parsedDeduct.refId).toBe('t1');
 
     const exhausted = await deductTrialCredits(
       { userId: 'u1', runId: 'r1', trialId: 't2', costUsd: 0.5 },
@@ -93,16 +100,41 @@ describe('apps/web foundation adapters and EphemeralKeyVault', () => {
       message: 'INSUFFICIENT_CREDITS',
     });
 
+    let entitlementsUrl = '';
     const hasFloor = await checkBalanceFloor('u1', 10, {
       billingApiUrl: 'https://billing.example.com',
       serviceToken: 'svc-tok',
-      fetchImpl: () =>
-        Promise.resolve(new Response(JSON.stringify({ balance: 12 }), { status: 200 })),
+      fetchImpl: (url) => {
+        entitlementsUrl =
+          typeof url === 'string' ? url : url instanceof URL ? url.toString() : url.url;
+        return Promise.resolve(
+          new Response(JSON.stringify({ credits: { total: 12 } }), { status: 200 }),
+        );
+      },
     });
     expect(hasFloor).toBe(true);
+    expect(entitlementsUrl).toContain('/api/v1/entitlements?userId=u1&product=assize');
   });
 
   it('introspects scoped API keys via generic billing endpoint', async () => {
+    let introspectBody = '';
+    const ssoAuth = await introspectApiKey(
+      'k_sso',
+      {
+        billingApiUrl: 'https://billing.example.com',
+        serviceToken: 'svc-tok',
+        fetchImpl: (_url, init) => {
+          introspectBody = typeof init?.body === 'string' ? init.body : '';
+          return Promise.resolve(
+            new Response(JSON.stringify({ valid: true, userId: 'u_sso' }), { status: 200 }),
+          );
+        },
+      },
+      'runs:write',
+    );
+    expect(ssoAuth?.userId).toBe('u_sso');
+    expect(JSON.parse(introspectBody)).toEqual({ apiKey: 'k_sso', productSlug: 'assize' });
+
     const auth = await introspectApiKey(
       'k_test',
       {

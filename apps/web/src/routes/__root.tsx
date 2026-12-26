@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { loadViewerSession } from '@/server/web-loaders.ts';
 import globalCssUrl from '@/styles/global.css?url';
 
 type ThemePreference = 'system' | 'light' | 'dark';
@@ -69,6 +70,8 @@ function ThemeToggle() {
 }
 
 function RootDocument() {
+  const viewer = Route.useLoaderData();
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -91,6 +94,26 @@ function RootDocument() {
               <a href="/runs/new" className="text-ink-muted hover:text-ink">
                 New Run
               </a>
+              {viewer.authenticated && viewer.user ? (
+                <span className="flex items-center gap-2 text-xs text-ink-muted">
+                  <span className="font-mono text-ink">
+                    {viewer.user.email || viewer.user.name}
+                  </span>
+                  <a
+                    href="/api/auth/logout"
+                    className="underline underline-offset-4 hover:text-ink"
+                  >
+                    Sign out
+                  </a>
+                </span>
+              ) : viewer.oidcEnabled ? (
+                <a
+                  href="/api/auth/login"
+                  className="rounded border border-border bg-surface px-2.5 py-1 text-xs font-medium text-ink hover:bg-surface-elevated"
+                >
+                  Sign in
+                </a>
+              ) : null}
               <ThemeToggle />
             </nav>
           </div>
@@ -105,6 +128,7 @@ function RootDocument() {
 }
 
 export const Route = createRootRoute({
+  loader: () => loadViewerSession(),
   head: () => ({
     meta: [
       { charSet: 'utf-8' },

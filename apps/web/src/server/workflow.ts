@@ -1,5 +1,6 @@
 import {
   collapseTrialVerdict,
+  compareArms,
   createBudgetLedger,
   createReportSnapshot,
   gradeTier1,
@@ -12,8 +13,10 @@ import {
   canonicalizeJson,
   detectCustomEndpoints,
   sha256Hex,
+  type ArmConfig,
   type AssizeSuite,
   type AttestationEnvelope,
+  type DriverConfig,
   type ReportSnapshot,
   type TaskDocument,
   type TraceBundle,
@@ -28,6 +31,7 @@ export interface EvalRunInput {
   ownerId: string;
   suite: AssizeSuite;
   tasks: TaskDocument[];
+  suiteFiles?: Record<string, string>;
   suiteHash: string;
   taskHash: string;
   rubricHash: string;
@@ -44,6 +48,9 @@ export interface EvalRunDeps {
     task: TaskDocument;
     armId: string;
     driverId: string;
+    arm: ArmConfig;
+    driver: DriverConfig;
+    suiteFiles?: Record<string, string>;
     sandbox?: SandboxHandle;
   }) => Promise<DriverRunResult>;
   deductCredits?: (params: {
@@ -58,6 +65,7 @@ export interface EvalRunDeps {
 
 export interface EvalRunResult {
   bundle: TraceBundle;
+  bundleFiles: Record<string, string>;
   verdicts: TrialVerdict[];
   report: ReportSnapshot;
   attestation: AttestationEnvelope | null;
@@ -102,6 +110,9 @@ export async function executeEvalRun(
               task,
               armId: arm.id,
               driverId: driver.id,
+              arm,
+              driver,
+              suiteFiles: input.suiteFiles,
             });
             budget.recordTokens(execRes.inputTokens + execRes.outputTokens);
             budget.recordCostUsd(execRes.costUsd);
@@ -125,6 +136,7 @@ export async function executeEvalRun(
               outputText: execRes.outputText,
               events: execRes.events,
               maxTurns: input.suite.budgets.maxTurnsPerTrial,
+              fixtureFiles: input.suiteFiles,
             });
             verdicts.push(
               collapseTrialVerdict({
@@ -161,6 +173,29 @@ export async function executeEvalRun(
             }
           }
         }
+      }
+    }
+
+    const baselineArm =
+      input.suite.arms.find((arm) => arm.type === 'baseline') ?? input.suite.arms[0];
+    const armComparisons: Array<Record<string, unknown>> = [];
+    if (baselineArm) {
+      const baselineVerdicts = verdicts.filter((v) => v.armId === baselineArm.id);
+      for (const arm of input.suite.arms) {
+        if (arm.id === baselineArm.id) continue;
+        const comparison = compareArms({
+          armId: arm.id,
+          baselineArmId: baselineArm.id,
+          armVerdicts: verdicts.filter((v) => v.armId === arm.id),
+          baselineVerdicts,
+          primaryObjective: input.suite.primaryObjective,
+          sameRunPaired: true,
+          identicalHashes: true,
+        });
+        armComparisons.push({
+          ...comparison,
+          treatmentArmId: arm.id,
+        });
       }
     }
 
@@ -225,12 +260,12 @@ export async function executeEvalRun(
       visibility: 'private',
       createdAt,
       summary: {
-        armComparisons: [],
+        armComparisons,
         inconclusiveCount: verdicts.filter((v) => v.outcome === 'INCONCLUSIVE').length,
       },
     });
 
-    return { bundle, verdicts, report, attestation };
+    return { bundle, bundleFiles, verdicts, report, attestation };
   } finally {
     if (deps.wipeKeyVault) {
       await deps.wipeKeyVault();

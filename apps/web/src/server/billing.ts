@@ -35,7 +35,7 @@ export async function checkBalanceFloor(
 ): Promise<boolean> {
   const response = await callBilling(
     options,
-    `/api/v1/credits/balance?userId=${encodeURIComponent(userId)}`,
+    `/api/v1/entitlements?userId=${encodeURIComponent(userId)}&product=assize`,
     {
       method: 'GET',
       headers: {
@@ -46,8 +46,12 @@ export async function checkBalanceFloor(
   if (!response.ok) {
     return false;
   }
-  const data = (await response.json()) as { balance?: number; totalCredits?: number };
-  const balance = data.balance ?? data.totalCredits ?? 0;
+  const data = (await response.json()) as {
+    credits?: { total?: number };
+    balance?: number;
+    totalCredits?: number;
+  };
+  const balance = data.credits?.total ?? data.balance ?? data.totalCredits ?? 0;
   return balance >= minCredits;
 }
 
@@ -76,13 +80,10 @@ export async function deductTrialCredits(
     },
     body: JSON.stringify({
       userId: params.userId,
+      productSlug: 'assize',
       amount,
-      reason: 'USAGE_DEDUCT',
       idempotencyKey,
-      metadata: {
-        runId: params.runId,
-        trialId: params.trialId,
-      },
+      refId: params.trialId,
     }),
   });
   if (response.status === 402) {
@@ -101,10 +102,10 @@ export async function deductTrialCredits(
       message: `Billing deduction failed with status ${response.status}`,
     };
   }
-  const body = (await response.json()) as { remainingCredits?: number };
+  const body = (await response.json()) as { totalBalance?: number; remainingCredits?: number };
   return {
     ok: true,
     creditsCharged: amount,
-    remainingCredits: body.remainingCredits,
+    remainingCredits: body.totalBalance ?? body.remainingCredits,
   };
 }

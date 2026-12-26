@@ -22,6 +22,8 @@ function billingFetch(
   return fn(url, init);
 }
 
+const DEFAULT_USER_SCOPES = ['runs:write', 'bundles:upload', 'mcp:read'];
+
 export async function introspectApiKey(
   apiKey: string,
   options: BillingTransportOptions,
@@ -33,21 +35,23 @@ export async function introspectApiKey(
       'content-type': 'application/json',
       authorization: `Bearer ${options.serviceToken}`,
     },
-    body: JSON.stringify({ key: apiKey }),
+    body: JSON.stringify({ apiKey, productSlug: 'assize' }),
   });
   if (!response.ok) {
     return null;
   }
   const data = (await response.json()) as {
+    valid?: boolean;
     active?: boolean;
     userId?: string;
     email?: string;
     scopes?: string[];
   };
-  if (!data.active || !data.userId) {
+  const isValid = data.valid === true || data.active === true;
+  if (!isValid || !data.userId) {
     return null;
   }
-  const scopes = Array.isArray(data.scopes) ? data.scopes : [];
+  const scopes = Array.isArray(data.scopes) ? data.scopes : DEFAULT_USER_SCOPES;
   if (requiredScope && !scopes.includes(requiredScope)) {
     return null;
   }

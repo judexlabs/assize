@@ -39,6 +39,30 @@ export interface ApiRouteDeps {
   deleteReport: (reportId: string) => Promise<void>;
   listPublicIndex: () => Promise<StoredReportRecord[]>;
   admitToIndex: (reportId: string, actorId: string) => Promise<void>;
+  createRun?: (params: {
+    ownerId: string;
+    suiteFiles: Record<string, string>;
+    billingMode: 'byok' | 'credits';
+    byokApiKey?: string;
+    baseUrlOverride?: string;
+  }) => Promise<
+    | {
+        ok: true;
+        runId: string;
+        bundleId: string;
+        status: 'QUEUED';
+        verificationTier: VerificationTier;
+      }
+    | { ok: false; status: number; error: string; diagnostics?: unknown }
+  >;
+  getRunStatus?: (
+    runId: string,
+    ownerId: string,
+  ) => Promise<
+    | { status: 'not_found' }
+    | { status: 'forbidden' }
+    | { status: 'ok'; run: Record<string, unknown> }
+  >;
 }
 
 const COMMIT_SHA_REGEX = /^[0-9a-f]{40}$/;
@@ -297,6 +321,62 @@ export async function handleApiRequest(
     }
     await deps.admitToIndex(body.reportId, 'curator');
     return jsonResponse({ admitted: true, reportId: body.reportId }, 200);
+  }
+
+  if (request.method === 'POST' && pathname === '/api/runs') {
+    const auth = await deps.resolveAuth(request, 'runs:write');
+    if (!auth) return jsonResponse({ error: 'Unauthorized' }, 401);
+    if (!deps.createRun) {
+      return jsonResponse({ error: 'Cloud run dispatch is not configured.' }, 503);
+    }
+    const body = (await request.json()) as {
+      suiteFiles?: Record<string, string>;
+      billingMode?: 'byok' | 'credits';
+      byokApiKey?: string;
+      baseURL?: string;
+    };
+    if (!body.suiteFiles || typeof body.suiteFiles !== 'object') {
+      return jsonResponse({ error: 'Missing suiteFiles map.' }, 400);
+    }
+    const billingMode = body.billingMode === 'credits' ? 'credits' : 'byok';
+    const created = await deps.createRun({
+      ownerId: auth.userId,
+      suiteFiles: body.suiteFiles,
+      billingMode,
+      byokApiKey: body.byokApiKey?.trim() || undefined,
+      baseUrlOverride: body.baseURL?.trim() || undefined,
+    });
+    if (!created.ok) {
+      return jsonResponse(
+        {
+          error: created.error,
+          ...(created.diagnostics ? { diagnostics: created.diagnostics } : {}),
+        },
+        created.status,
+      );
+    }
+    return jsonResponse(
+      {
+        runId: created.runId,
+        bundleId: created.bundleId,
+        status: created.status,
+        verificationTier: created.verificationTier,
+      },
+      202,
+    );
+  }
+
+  const runMatch = /^\/api\/runs\/([a-zA-Z0-9._-]+)$/.exec(pathname);
+  if (request.method === 'GET' && runMatch?.[1]) {
+    const auth = await deps.resolveAuth(request);
+    if (!auth) return jsonResponse({ error: 'Unauthorized' }, 401);
+    if (!deps.getRunStatus) {
+      return jsonResponse({ error: 'Run status lookup is not configured.' }, 503);
+    }
+    const found = await deps.getRunStatus(runMatch[1], auth.userId);
+    if (found.status === 'not_found') return jsonResponse({ error: 'Run not found' }, 404);
+    if (found.status === 'forbidden') return jsonResponse({ error: 'Forbidden' }, 403);
+    return jsonResponse(found.run, 200, { 'cache-control': 'private, no-store' });
   }
 
   if (request.method === 'POST' && pathname === '/api/mcp') {

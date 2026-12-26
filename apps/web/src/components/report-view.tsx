@@ -1,5 +1,6 @@
 import type { AblationVerdict, VerificationTier } from '@judexlabs/assize-protocol';
 import { useState } from 'react';
+export { RunLauncherView } from './run-launcher.tsx';
 
 type SutFilter = 'All' | 'Agent' | 'Skill' | 'MCP' | 'CLI' | 'Library';
 
@@ -46,10 +47,6 @@ interface ReportViewProps {
   blindQuotes: BlindQuoteDiff[];
   inconclusiveCount: number;
   cohenKappa: number | null;
-}
-
-interface RunLauncherProps {
-  initialBaseUrl?: string;
 }
 
 interface CatalogEntry {
@@ -318,142 +315,6 @@ export function ReportView(props: ReportViewProps) {
           </pre>
         </div>
       </section>
-    </div>
-  );
-}
-
-export function RunLauncherView(props: RunLauncherProps) {
-  const [billingMode, setBillingMode] = useState<'byok' | 'credits'>('byok');
-  const [customBaseUrl, setCustomBaseUrl] = useState(props.initialBaseUrl ?? '');
-  const hasCustomEndpoint = customBaseUrl.trim().length > 0;
-
-  return (
-    <div className="max-w-2xl space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold tracking-tight text-ink">Launch Cloud Eval Run</h1>
-        <p className="mt-1 text-sm text-ink-muted">
-          Configure billing and mandatory hard budgets before submitting a suite to Workflows and
-          Sandbox 1.0.
-        </p>
-      </div>
-
-      <form className="space-y-5 rounded-lg border border-border bg-surface p-5">
-        <fieldset className="space-y-2">
-          <legend className="text-sm font-medium text-ink">Billing Track</legend>
-          <div
-            role="group"
-            aria-label="Billing mode"
-            className="inline-flex rounded-md border border-border bg-canvas p-1"
-          >
-            <button
-              type="button"
-              aria-pressed={billingMode === 'byok'}
-              onClick={() => setBillingMode('byok')}
-              className={`rounded px-3 py-1.5 text-xs font-medium ${
-                billingMode === 'byok' ? 'bg-ink text-canvas' : 'text-ink-muted hover:text-ink'
-              }`}
-            >
-              BYOK (Zero Markup)
-            </button>
-            <button
-              type="button"
-              aria-pressed={billingMode === 'credits'}
-              onClick={() => setBillingMode('credits')}
-              className={`rounded px-3 py-1.5 text-xs font-medium ${
-                billingMode === 'credits' ? 'bg-ink text-canvas' : 'text-ink-muted hover:text-ink'
-              }`}
-            >
-              Managed Credits
-            </button>
-          </div>
-          <p className="text-xs text-ink-muted">
-            {billingMode === 'byok'
-              ? 'Provider keys stay encrypted in an ephemeral Durable Object vault and are wiped on completion.'
-              : 'Managed runs deduct integer credits (1 credit = $0.001 USD) with idempotent per-trial settlement.'}
-          </p>
-        </fieldset>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block space-y-1 text-xs font-medium text-ink">
-            <span>maxBudgetUsd</span>
-            <input
-              type="number"
-              name="maxBudgetUsd"
-              defaultValue={2}
-              min={0.05}
-              step={0.05}
-              required
-              className="w-full rounded border border-border bg-canvas px-3 py-2 font-mono text-sm text-ink"
-            />
-          </label>
-          <label className="block space-y-1 text-xs font-medium text-ink">
-            <span>maxTotalTokens</span>
-            <input
-              type="number"
-              name="maxTotalTokens"
-              defaultValue={500000}
-              min={1000}
-              step={1000}
-              required
-              className="w-full rounded border border-border bg-canvas px-3 py-2 font-mono text-sm text-ink"
-            />
-          </label>
-          <label className="block space-y-1 text-xs font-medium text-ink">
-            <span>maxSandboxMinutes</span>
-            <input
-              type="number"
-              name="maxSandboxMinutes"
-              defaultValue={15}
-              min={1}
-              step={1}
-              required
-              className="w-full rounded border border-border bg-canvas px-3 py-2 font-mono text-sm text-ink"
-            />
-          </label>
-          <label className="block space-y-1 text-xs font-medium text-ink">
-            <span>maxTurnsPerTrial</span>
-            <input
-              type="number"
-              name="maxTurnsPerTrial"
-              defaultValue={20}
-              min={1}
-              step={1}
-              required
-              className="w-full rounded border border-border bg-canvas px-3 py-2 font-mono text-sm text-ink"
-            />
-          </label>
-        </div>
-
-        <label className="block space-y-1 text-xs font-medium text-ink">
-          <span>Custom baseURL (optional)</span>
-          <input
-            type="url"
-            name="baseURL"
-            value={customBaseUrl}
-            onChange={(event) => setCustomBaseUrl(event.currentTarget.value)}
-            placeholder="https://api.openai.com/v1"
-            className="w-full rounded border border-border bg-canvas px-3 py-2 font-mono text-sm text-ink"
-          />
-        </label>
-
-        {hasCustomEndpoint ? (
-          <div
-            role="alert"
-            className="rounded border border-warn/40 bg-warn/10 p-3 text-xs text-warn"
-          >
-            Custom endpoint detected: runs using an unverified baseURL are automatically downgraded
-            to <strong className="font-mono">CLOUD_EXECUTED_CUSTOM_ENDPOINT</strong> and are
-            ineligible for admission to the curated <code>/catalog</code> index.
-          </div>
-        ) : null}
-
-        <button
-          type="submit"
-          className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-canvas hover:opacity-90"
-        >
-          Validate &amp; Submit Run
-        </button>
-      </form>
     </div>
   );
 }
