@@ -21,7 +21,7 @@
     {
       "binding": "DB",
       "database_name": "assize-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "e30e6bfa-211b-4a2e-a953-c0acbfa0c582",
       "migrations_dir": "./src/db/migrations",
     },
   ],
@@ -53,7 +53,9 @@
   "containers": [
     {
       "class_name": "Sandbox",
-      "image": "../../Dockerfile.sandbox",
+      "image": "docker.io/cloudflare/sandbox:1.0.3",
+      "instance_type": "lite",
+      "max_instances": 5,
     },
   ],
   "migrations": [
@@ -66,8 +68,6 @@
     "crons": ["23 3 * * *"],
   },
   "vars": {
-    "OIDC_ISSUER_URL": "https://auth.example.com",
-    "BILLING_API_URL": "https://billing.example.com",
     "ENABLE_CLOUD_RUNS": "true",
     "ENABLE_SANDBOX_RUNS": "true",
     "MAX_DAILY_SANDBOX_MINUTES": "240",
