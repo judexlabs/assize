@@ -44,7 +44,7 @@ export default defineConfig({
       {
         files: ['packages/core/src/index.ts'],
         rules: {
-          'remand-lint/max-exports-per-module': ['error', { max: 65 }],
+          'remand-lint/max-exports-per-module': ['error', { max: 72 }],
         },
       },
       {

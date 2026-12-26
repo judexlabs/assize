@@ -57,3 +57,21 @@ export { formatCompact, formatJson, formatMarkdown, formatSarif } from './format
 export type { ReportFormatInput } from './formatters/reports.ts';
 
 export { renderBadgeSvg } from './formatters/badge-svg.ts';
+
+export { createBudgetLedger } from './runtime/budget.ts';
+export type { BudgetLedger, BudgetSnapshot } from './runtime/budget.ts';
+
+export { createHttpMcpTransport, createMcpTelemetryProxy } from './runtime/mcp-proxy.ts';
+export type {
+  McpJsonRpcTransport,
+  McpProxyStats,
+  McpTelemetryProxy,
+  McpToolDescriptor,
+} from './runtime/mcp-proxy.ts';
+
+export { parseCliHarnessEvents, runBuiltinLoop, runHttpDriver } from './runtime/drivers.ts';
+export type {
+  BuiltinLoopInput,
+  BuiltinModelTurnResponse,
+  DriverRunResult,
+} from './runtime/drivers.ts';
