@@ -1,0 +1,126 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+
+  --canvas: oklch(0.99 0 0);
+  --surface: oklch(0.965 0 0);
+  --surface-elevated: oklch(0.94 0 0);
+  --ink: oklch(0.18 0 0);
+  --ink-muted: oklch(0.45 0 0);
+  --border: oklch(0.88 0 0);
+  --pass: oklch(0.44 0.12 152);
+  --warn: oklch(0.5 0.12 72);
+  --danger: oklch(0.46 0.16 25);
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+    --canvas: oklch(0.16 0 0);
+    --surface: oklch(0.2 0 0);
+    --surface-elevated: oklch(0.24 0 0);
+    --ink: oklch(0.94 0 0);
+    --ink-muted: oklch(0.7 0 0);
+    --border: oklch(0.32 0 0);
+    --pass: oklch(0.72 0.14 152);
+    --warn: oklch(0.78 0.13 78);
+    --danger: oklch(0.7 0.16 25);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name='color-scheme'][content='light'])) {
+    --canvas: oklch(0.16 0 0);
+    --surface: oklch(0.2 0 0);
+    --surface-elevated: oklch(0.24 0 0);
+    --ink: oklch(0.94 0 0);
+    --ink-muted: oklch(0.7 0 0);
+    --border: oklch(0.32 0 0);
+    --pass: oklch(0.72 0.14 152);
+    --warn: oklch(0.78 0.13 78);
+    --danger: oklch(0.7 0.16 25);
+  }
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: oklch(0.16 0 0);
+  --surface: oklch(0.2 0 0);
+  --surface-elevated: oklch(0.24 0 0);
+  --ink: oklch(0.94 0 0);
+  --ink-muted: oklch(0.7 0 0);
+  --border: oklch(0.32 0 0);
+  --pass: oklch(0.72 0.14 152);
+  --warn: oklch(0.78 0.13 78);
+  --danger: oklch(0.7 0.16 25);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-border: var(--border);
+  --color-pass: var(--pass);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+}
+
+html {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

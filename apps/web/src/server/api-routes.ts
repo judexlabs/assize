@@ -100,7 +100,7 @@ export async function handleApiRequest(
     const entries = await deps.listPublicIndex();
     const urls = [
       `${deps.origin}/`,
-      `${deps.origin}/index`,
+      `${deps.origin}/catalog`,
       ...entries.map((e) => `${deps.origin}/reports/${e.snapshot.reportId}`),
     ];
     const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls

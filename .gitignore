@@ -5,6 +5,7 @@ apps/*/dist/
 .tanstack/
 .wrangler/
 .worktrees/
+**/routeTree.gen.ts
 docs/superpowers/
 .env
 .env.*
