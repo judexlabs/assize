@@ -242,7 +242,8 @@ async function verifyIdToken(params: {
   const algSpec = header.alg ? getVerifyAlgorithm(header.alg) : null;
   if (!algSpec) return null;
 
-  const jwksRes = await params.fetchImpl(params.jwksUri);
+  const { fetchImpl } = params;
+  const jwksRes = await fetchImpl(params.jwksUri);
   if (!jwksRes.ok) return null;
   const jwks = (await jwksRes.json()) as { keys?: Array<JsonWebKey & { kid?: string }> };
   const candidates = (jwks.keys ?? []).filter((k) => !header.kid || k.kid === header.kid);
@@ -305,7 +306,7 @@ export async function handleAuthRoute(
   const url = new URL(request.url);
   if (!url.pathname.startsWith('/api/auth/')) return null;
 
-  const fetchImpl = options?.fetchImpl ?? fetch;
+  const fetchImpl: typeof fetch = options?.fetchImpl ?? ((input, init) => fetch(input, init));
   const nowMs = options?.nowMs ?? Date.now();
   const nowSec = Math.floor(nowMs / 1000);
   const origin = getAppOrigin(request, env);

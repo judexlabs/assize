@@ -93,7 +93,10 @@ describe('host-only OIDC web auth', () => {
       }),
       env,
       {
-        fetchImpl: (url) => {
+        fetchImpl: function strictFetch(this: unknown, url) {
+          if (this !== undefined && this !== globalThis) {
+            throw new TypeError('Illegal invocation');
+          }
           const s = typeof url === 'string' ? url : url instanceof URL ? url.toString() : url.url;
           if (s.includes('openid-configuration')) {
             return Promise.resolve(
