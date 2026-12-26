@@ -5,7 +5,7 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "build": "pnpm --filter @judexlabs/assize-protocol build && pnpm --filter @judexlabs/assize-sdk build && pnpm --filter @judexlabs/assize-core build",
+    "build": "pnpm --filter @judexlabs/assize-protocol build && pnpm --filter @judexlabs/assize-sdk build && pnpm --filter @judexlabs/assize-core build && pnpm --filter @judexlabs/assize build",
     "check": "vp check --deny-warnings && vp test",
     "format": "vp fmt",
     "lint": "vp check --deny-warnings",

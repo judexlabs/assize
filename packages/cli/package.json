@@ -1,0 +1,51 @@
+{
+  "name": "@judexlabs/assize",
+  "version": "0.1.0",
+  "description": "Local CLI, HTTP-to-stdio MCP shim, and workspace-jailed stdio MCP server for Assize controlled ablation evaluations.",
+  "keywords": [
+    "ablation",
+    "ai-agents",
+    "assize",
+    "cli",
+    "evaluation",
+    "mcp",
+    "stdio"
+  ],
+  "homepage": "https://assize.judexlabs.com",
+  "bugs": {
+    "url": "https://github.com/judexlabs/assize/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/judexlabs/assize.git",
+    "directory": "packages/cli"
+  },
+  "bin": {
+    "assize": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack && chmod 755 dist/cli.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@judexlabs/assize-core": "workspace:*",
+    "@judexlabs/assize-protocol": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "yaml": "^2.8.0",
+    "zod": "^4.6.6"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
