@@ -1,74 +1,55 @@
-<p align="center">
+<a href="https://assize.judexlabs.com">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/judexlabs/.github/release/brand/judex-mark-dark.svg" />
-    <img alt="Judex Labs" src="https://raw.githubusercontent.com/judexlabs/.github/release/brand/judex-mark-light.svg" width="48" height="48" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/judexlabs/assize/release/.github/assets/hero-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/judexlabs/assize/release/.github/assets/hero-light.svg" />
+    <img alt="Assize — Controlled (Driver × SUT) ablation eval engine with Ed25519 attestation" src="https://raw.githubusercontent.com/judexlabs/assize/release/.github/assets/hero-light.svg" width="100%" />
   </picture>
+</a>
+
+<p align="center">
+  <a href="https://assize.judexlabs.com">Web Portal</a> &#183;
+  <a href="./INSTALL.md">Install &amp; MCP</a> &#183;
+  <a href="./suites">Flagship Suites</a> &#183;
+  <a href="https://github.com/orgs/judexlabs/discussions">Discussions</a>
 </p>
-
-# Assize
-
-Controlled **`(Driver × SUT)` ablation evaluation engine** for AI agents and the tools they use: **Agent**, **Skill**, **MCP**, **CLI**, and **Library & SDK**.
-
-Assize measures net quality gain, tool attribution, anti-cheat integrity, multi-trial convergence (`Pass@1` vs `Pass^k`), and token/cost ROI across pinned Repo-as-Code suites—emitting immutable SHA-256 trace bundles and Ed25519-verifiable report snapshots.
-
-## Three-Tier Judgment Ladder
-
-1. **Tier 1 — Deterministic Hard Gates (veto):** JSON schemas, `contains`, `anti_slop`, `word_count`, SHA-256 `citation_snapshot`, command exit codes, external verifiers (`SARIF`), and `readOnlyPaths` anti-cheat checks.
-2. **Tier 2 — Anti-Sycophancy Judging:** No bare 1–10 scores. Uses verbatim-quoted binary rubrics and position-swapped blind pairwise A/B comparisons with cross-family judge guardrails.
-3. **Tier 3 — Human Calibration:** Contested or flipped verdicts stay as `INCONCLUSIVE` in the denominator and escalate to human review tracking `Cohen's κ`.
-
-## Verification Tiers
-
-| Badge              | Meaning                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------ |
-| `CLOUD-ATTESTED`   | Executed on Assize Workers / Sandbox 1.0 against verified provider endpoints.        |
-| `CUSTOM ENDPOINT`  | Cloud-executed with an author-supplied `baseURL` (`CLOUD_EXECUTED_CUSTOM_ENDPOINT`). |
-| `SELF-REPORTED`    | Executed locally via CLI and uploaded (`SELF_REPORTED_LOCAL`).                       |
-| `DEV · UNVERIFIED` | Single-trial or dev-mode smoke run (`DEV_UNVERIFIED`).                               |
 
 ## Quick Start
 
 ```bash
-pnpm install
-pnpm build
-pnpm check
-node tools/verify-hygiene.mjs
-
-# Validate all three official suites
+pnpm install && pnpm build
 node packages/cli/dist/cli.js validate --strict suites/writing-anti-slop-skill
-node packages/cli/dist/cli.js validate --strict suites/cli-vs-mcp-tool-ablation
-node packages/cli/dist/cli.js validate --strict suites/library-agent-readiness
-
-# Offline smoke run and manifest verification
 node packages/cli/dist/cli.js run --fake-driver suites/writing-anti-slop-skill --out /tmp/assize-smoke
 node packages/cli/dist/cli.js verify /tmp/assize-smoke
 ```
 
-## Official Flagship Suites (`CC-BY-4.0`, `n = 12` each)
+See [`INSTALL.md`](./INSTALL.md) for stdio/remote MCP (`https://assize.judexlabs.com/api/mcp`) and multi-harness plugins.
 
-| Suite                             | Auto Tier | Focus                                                                  |
-| --------------------------------- | --------- | ---------------------------------------------------------------------- |
-| `suites/writing-anti-slop-skill`  | `worker`  | Anti-slop technical writing skill with SHA-256 pinned source fixtures  |
-| `suites/cli-vs-mcp-tool-ablation` | `sandbox` | 5-arm baseline / CLI / stdio MCP / CLI+Skill / MCP+Skill mock ablation |
-| `suites/library-agent-readiness`  | `sandbox` | `zod@4.6.6` readiness comparing baseline, `llms.txt`, and craft skill  |
+## Three-Tier Judgment Ladder
 
-## Repository Layout
+1. **Tier 1 — Deterministic Hard Gates (veto):** Schemas, `contains`, `anti_slop`, SHA-256 `citation_snapshot`, exit codes, `SARIF`, and `readOnlyPaths` anti-cheat checks.
+2. **Tier 2 — Anti-Sycophancy Judging:** Verbatim-quoted binary rubrics and position-swapped blind pairwise A/B comparisons with cross-family judge guardrails.
+3. **Tier 3 — Human Calibration:** Contested verdicts stay `INCONCLUSIVE` in the denominator and escalate to human review tracking `Cohen's κ`.
 
-- `packages/protocol` — Zod v4 schemas, frontmatter loader, SHA-256 manifests, Spotlighting, secret scanning.
-- `packages/sdk` — Optional TypeScript authoring helpers (`defineSuite`, `defineTask`, `defineRubric`).
-- `packages/core` — Neutral grading, statistics (`McNemar` / Bootstrap 95% CI), Ed25519 attestation, formatters, and runtime drivers.
-- `packages/cli` — `assize` CLI (`init`, `validate`, `run`, `grade`, `compare`, `review`, `verify`, `upload`, `login`, `mcp`) and local stdio MCP server.
-- `apps/web` — Cloudflare Workers + Workflows + Sandbox 1.0 + D1/R2 web reporting portal and remote `/api/mcp`.
-- `plugins/assize` — Multi-harness agent plugin manifests, rules, and skill.
-- `suites/` — Official `CC-BY-4.0` Repo-as-Code benchmark suites.
+## Core Capabilities
 
-## Licensing
+- **Controlled `(Driver × SUT)` ablation:** Measures net gain, tool attribution, `Pass@1` vs `Pass^k`, and token ROI across Agent, Skill, MCP, CLI, and SDK.
+- **Immutable attestation:** Emits SHA-256 trace bundles and Ed25519-verifiable report snapshots (`McNemar` / Bootstrap 95% CI).
+- **Transparent verification tiers:** Labels every report as `CLOUD-ATTESTED`, `CUSTOM ENDPOINT`, `SELF-REPORTED`, or `DEV · UNVERIFIED`.
+- **Official `CC-BY-4.0` suites:** Three `n = 12` Repo-as-Code flagship benchmarks spanning Worker and Cloudflare Sandbox 1.0 execution.
 
-| Scope                                                  | License                                        |
-| ------------------------------------------------------ | ---------------------------------------------- |
-| Code, schemas, CLI, MCP servers, web app, plugins, SDK | `Apache-2.0` ([LICENSE](LICENSE))              |
-| Benchmark suites under `suites/` & documentation       | `CC-BY-4.0` ([LICENSE-SUITES](LICENSE-SUITES)) |
-| Trademarks & Judex Labs brand marks                    | All Rights Reserved ([NOTICE](NOTICE))         |
+## Suites & Guides
+
+| Resource                                 | Path                                                                   |
+| :--------------------------------------- | :--------------------------------------------------------------------- |
+| Installation, CLI & MCP setup            | [`INSTALL.md`](./INSTALL.md)                                           |
+| Anti-slop writing skill suite (`worker`) | [`suites/writing-anti-slop-skill`](./suites/writing-anti-slop-skill)   |
+| 5-arm CLI vs MCP ablation (`sandbox`)    | [`suites/cli-vs-mcp-tool-ablation`](./suites/cli-vs-mcp-tool-ablation) |
+| `zod@4.6.6` agent readiness (`sandbox`)  | [`suites/library-agent-readiness`](./suites/library-agent-readiness)   |
+| Multi-harness agent plugin               | [`plugins/assize`](./plugins/assize)                                   |
+
+## License
+
+Code, schemas, CLI, MCP servers, web app, plugins, and SDK are **Apache-2.0** ([LICENSE](./LICENSE)). Benchmark suites under `suites/` and documentation are **CC BY 4.0** ([LICENSE-SUITES](./LICENSE-SUITES)). Trademarks are reserved ([NOTICE](./NOTICE)).
 
 ---
 
